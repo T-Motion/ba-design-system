@@ -1,4 +1,4 @@
-import { Config } from '@stencil/core'
+import { Config, setTagTransformer } from '@stencil/core'
 import { sass } from '@stencil/sass'
 import fg from 'fast-glob'
 import { mkdir, readFile, writeFile } from 'fs/promises'
@@ -80,6 +80,14 @@ export const config: Config = {
      * {@link https://stenciljs.com/docs/config-extras#experimentalslotfixes}
      */
     experimentalSlotFixes: true,
+    /**
+     * Auto-wraps all static tag name references (including CSS selectors in shadow DOM)
+     * with `transformTag()`, enabling runtime tag transformation via `setTagTransformer`.
+     * Required to support multiple versions of the design system in one app.
+     *
+     * {@link https://stenciljs.com/docs/tag-transformation}
+     */
+    additionalTagTransformers: true,
   },
   outputTargets: [
     /**

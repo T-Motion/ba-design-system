@@ -41,6 +41,7 @@ export * from './components/pagination/pagination.i18n'
 // export { newBalStepOption } from './components/steps/step.util'
 // export { newBalTabOption } from './components/tabs/tab.util'
 export { initializeDesignSystem as initialize, initializeDesignSystem } from './global/initialize'
+export { setTagTransformer } from '@stencil/core'
 export {
   dsBreakpoints,
   dsBreakpointSubject,
